@@ -12,11 +12,10 @@ def write_citibike():
     py_dict = fetch_citibike()
     dt = datetime.now(timezone.utc)
     tmp_date= dt.strftime("%Y-%m-%dT%H-%M-%SZ")
-    print(tmp_date)
     #tmp_date = str(datetime.now(timezone.utc))
     #tmp_date = tmp_date.split('.')[0].replace(" ","T")+("Z")
-    #filename = f"station_status_{tmp_date}.json"
-    #file_path = os.path.join(volume_path,filename)
-    #with open(file_path,"w") as f:
-        #json.dump(py_dict,f)
+    filename = f"station_status_{tmp_date}.json"
+    file_path = os.path.join(volume_path,filename)
+    with open(file_path,"w") as f:
+        json.dump(py_dict,f)
 write_citibike()
